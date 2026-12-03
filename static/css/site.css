@@ -73,6 +73,15 @@ article.prose { margin-inline: auto; }
 .nav { display: flex; gap: var(--space-4); list-style: none; margin: 0; padding: 0; position: static; inset: auto; overflow: visible; width: auto; height: auto; border: 0; background: none; color: inherit; }
 .menu-button { display: none; padding: var(--space-2); border: var(--line); border-radius: var(--radius); background: none; color: var(--text); cursor: pointer; }
 .menu-button svg { display: block; width: 1.25rem; height: 1.25rem; }
+.icon-button { padding: var(--space-2); border: 0; background: none; color: var(--text-muted); cursor: pointer; }
+.icon-button:hover { color: var(--text); }
+.icon-button svg { display: block; width: 1.25rem; height: 1.25rem; }
+[data-tooltip] { position: relative; --tooltip-x: -50%; }
+[data-tooltip]::after { content: attr(data-tooltip); position: absolute; bottom: calc(100% + var(--space-1)); left: 50%; z-index: 30; translate: var(--tooltip-x) 0.25rem; padding: 0.3em 0.65em; white-space: nowrap; font: 500 var(--step--1) / 1.4 var(--font-sans); letter-spacing: normal; text-transform: none; color: var(--text); background: var(--surface); border: var(--line); box-shadow: var(--shadow); opacity: 0; pointer-events: none; transition: opacity 120ms ease, translate 120ms ease; }
+[data-tooltip]:hover::after, [data-tooltip]:focus-visible::after { opacity: 1; translate: var(--tooltip-x) 0; transition-delay: 400ms; }
+.site-header [data-tooltip]::after { bottom: auto; top: calc(100% + var(--space-1)); left: auto; right: 0; --tooltip-x: 0; }
+.mode-toggle .dark-half { fill: light-dark(transparent, currentColor); }
+.mode-toggle .light-half { fill: light-dark(currentColor, transparent); }
 @media (max-width: 40rem) {
   .menu-button { display: block; }
   .nav:not(:popover-open) { display: none; }
@@ -101,7 +110,8 @@ main { flex: 1; padding-block: var(--space-5) var(--space-7); }
 
 .button-row { display: flex; gap: var(--space-3); flex-wrap: wrap; align-items: center; }
 .button {
-  --frame-colour: color-mix(in oklab, var(--accent) 65%, transparent);
+  --frame-plain: color-mix(in oklab, var(--accent) 78%, transparent);
+  --frame-colour: var(--frame-plain);
   --s0: polygon(0.8372em 0, calc(100% - 0.8372em) 0, 100% 50%, calc(100% - 0.8372em) 100%, 0.8372em 100%, 0 50%);
   --s4: polygon(calc(0.8372em + 2.31px) 4.0px, calc(100% - 0.8372em - 2.31px) 4.0px, calc(100% - 4.619px) 50%, calc(100% - 0.8372em - 2.31px) calc(100% - 4.0px), calc(0.8372em + 2.31px) calc(100% - 4.0px), 4.619px 50%);
   --frame: polygon(0.8372em 0, calc(100% - 0.8372em) 0, 100% 50%, calc(100% - 0.8372em) 100%, 0.8372em 100%, 0 50%, 0.8372em 0, 1.155px 50%, calc(0.8372em + 0.577px) calc(100% - 1.0px), calc(100% - 0.8372em - 0.577px) calc(100% - 1.0px), calc(100% - 1.155px) 50%, calc(100% - 0.8372em - 0.577px) 1.0px, calc(0.8372em + 0.577px) 1.0px, 1.155px 50%, 0.8372em 0, calc(100.0% - 3.5px) calc(50% - 6.062px), 100% 50%, calc(100.0% - 3.5px) calc(50% + 6.062px), calc(100.0% - 5.81px) calc(50% + 6.062px), calc(100% - 2.309px) 50%, calc(100.0% - 5.81px) calc(50% - 6.062px), calc(100.0% - 3.5px) calc(50% - 6.062px), 0.8372em 0, 3.5px calc(50% + 6.062px), 0 50%, 3.5px calc(50% - 6.062px), 5.81px calc(50% - 6.062px), 2.309px 50%, 5.81px calc(50% + 6.062px), 3.5px calc(50% + 6.062px), 0.8372em 0);
@@ -114,11 +124,11 @@ main { flex: 1; padding-block: var(--space-5) var(--space-7); }
   display: inline-block;
   padding: 0.7em 2.1em;
   line-height: 1.5;
-  color: var(--text);
+  color: color-mix(in oklab, var(--accent-2) 70%, var(--text));
   font-weight: 600;
   text-decoration: none;
   clip-path: var(--s0);
-  background: radial-gradient(ellipse 70% 90% at 50% 130%, color-mix(in oklab, var(--accent) 45%, transparent), transparent);
+  background: radial-gradient(ellipse 72% 92% at 50% 130%, color-mix(in oklab, var(--accent) 48%, transparent), transparent), var(--surface);
 }
 .button.notch {
   --s0: polygon(1.35em 0, 100% 0, 100% calc(100% - 1.35em), calc(100% - 1.35em) 100%, 0 100%, 0 1.35em);
@@ -134,15 +144,22 @@ main { flex: 1; padding-block: var(--space-5) var(--space-7); }
 .button::before, .button::after { content: ""; position: absolute; inset: 0; z-index: -1; }
 .button::before { clip-path: var(--frame); background: var(--corners), var(--frame-colour); transition: clip-path 90ms ease; }
 .button::after { clip-path: var(--ring4); background: linear-gradient(100deg, var(--accent-2), var(--accent) 60%); }
-.button:hover { color: var(--text); background: linear-gradient(color-mix(in oklab, var(--accent) 12%, transparent), color-mix(in oklab, var(--accent) 12%, transparent)), radial-gradient(ellipse 70% 90% at 50% 130%, color-mix(in oklab, var(--accent) 45%, transparent), transparent); }
+.button:hover { color: var(--text); background: linear-gradient(color-mix(in oklab, var(--accent) 8%, transparent), color-mix(in oklab, var(--accent) 8%, transparent)), radial-gradient(ellipse 72% 92% at 50% 130%, color-mix(in oklab, var(--accent) 48%, transparent), transparent), var(--surface); }
 .button:active::before { clip-path: var(--frame-pressed); }
 .button:focus-visible { outline: none; }
 .button:focus-visible::before { --frame-colour: var(--accent-2); clip-path: var(--frame-focus); }
-.button.secondary { --frame-colour: color-mix(in oklab, var(--accent) 25%, oklab(80% 0 0 / 0.16)); color: color-mix(in oklab, var(--accent) 30%, var(--text-muted)); background: none; }
-.button.secondary::after { background: color-mix(in oklab, color-mix(in oklab, var(--accent) 50%, oklab(78% 0 0)) 55%, transparent); }
-.button.secondary:hover { color: var(--text); background: oklab(80% 0 0 / 0.06); }
-.button.tinted::after { background: linear-gradient(100deg, var(--highlight), var(--accent-2) 35%, var(--accent) 65%, var(--highlight-2, var(--highlight))); }
-.button.secondary.tinted::after { background: linear-gradient(100deg, color-mix(in oklab, var(--highlight) 60%, transparent), color-mix(in oklab, var(--accent) 50%, transparent) 50%, color-mix(in oklab, var(--highlight-2, var(--highlight)) 60%, transparent)); }
+.button.secondary { --frame-plain: color-mix(in oklab, var(--accent) 25%, color-mix(in oklab, var(--neutral) 16%, transparent)); color: light-dark(var(--text-muted), color-mix(in oklab, var(--accent) 30%, var(--text-muted))); background: none; }
+.button.secondary::after { background: color-mix(in oklab, color-mix(in oklab, var(--accent) 50%, var(--neutral)) 55%, transparent); }
+.button.secondary:hover { color: var(--text); background: color-mix(in oklab, var(--neutral) 6%, transparent); }
+.button.tinted {
+  --tint-start: light-dark(oklab(58% -0.05 -0.19), var(--highlight));
+  --tint-mid: light-dark(oklab(52% 0.12 -0.19), var(--accent));
+  --tint-end: light-dark(oklab(60% 0.2 0.04), var(--highlight-2, var(--highlight)));
+  --frame-colour: linear-gradient(100deg, light-dark(var(--tint-start), var(--frame-plain)), light-dark(var(--tint-mid), var(--frame-plain)), light-dark(var(--tint-end), var(--frame-plain)));
+}
+.button.tinted::after { background: linear-gradient(100deg, var(--tint-start), light-dark(var(--tint-mid), var(--accent-2)) 35%, var(--tint-mid) 65%, var(--tint-end)); }
+.button.secondary.tinted { --frame-colour: linear-gradient(100deg, light-dark(color-mix(in oklab, var(--tint-start) 45%, transparent), var(--frame-plain)), light-dark(color-mix(in oklab, var(--tint-mid) 35%, transparent), var(--frame-plain)), light-dark(color-mix(in oklab, var(--tint-end) 45%, transparent), var(--frame-plain))); }
+.button.secondary.tinted::after { background: linear-gradient(100deg, color-mix(in oklab, var(--tint-start) 65%, transparent), color-mix(in oklab, var(--tint-mid) 50%, transparent) 50%, color-mix(in oklab, var(--tint-end) 65%, transparent)); }
 
 .grid { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); }
 @media (max-width: 71.5rem) { .grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, max(16rem, 34%)), 1fr)); } }
@@ -193,6 +210,7 @@ code { font-family: var(--font-mono); }
 .site-footer { border-top: var(--line); padding-block: var(--space-4); font-size: var(--step--1); color: var(--text-muted); }
 .site-footer .container { display: flex; justify-content: space-between; gap: var(--space-3); flex-wrap: wrap; align-items: center; }
 .site-footer a { color: var(--text-muted); }
+.footer-controls { display: flex; gap: var(--space-3); align-items: center; flex-wrap: wrap; }
 .site-footer select { font: inherit; color: var(--text); background: var(--surface); border: var(--line); border-radius: var(--radius); padding: 0.2em 0.4em; }
 
 .swatches { display: grid; gap: var(--space-3); grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); }
@@ -200,6 +218,14 @@ code { font-family: var(--font-mono); }
 .swatch span { display: block; height: 4rem; border-bottom: var(--line); }
 .swatch code { display: block; padding: var(--space-2); }
 
+::view-transition-old(root) { animation: none; }
+::view-transition-new(root) { animation: facet-reveal 550ms ease-in-out; }
+@keyframes facet-reveal {
+  from { clip-path: polygon(var(--reveal-x) var(--reveal-y), var(--reveal-x) var(--reveal-y), var(--reveal-x) var(--reveal-y), var(--reveal-x) var(--reveal-y), var(--reveal-x) var(--reveal-y), var(--reveal-x) var(--reveal-y)); }
+  to { clip-path: polygon(calc(var(--reveal-x) - 150vmax) var(--reveal-y), calc(var(--reveal-x) - 75vmax) calc(var(--reveal-y) - 130vmax), calc(var(--reveal-x) + 75vmax) calc(var(--reveal-y) - 130vmax), calc(var(--reveal-x) + 150vmax) var(--reveal-y), calc(var(--reveal-x) + 75vmax) calc(var(--reveal-y) + 130vmax), calc(var(--reveal-x) - 75vmax) calc(var(--reveal-y) + 130vmax)); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none !important; }
 }

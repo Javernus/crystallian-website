@@ -13,6 +13,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
   <title>{{ title }}</title>
   <meta name="description" content="{{ description }}">
   {%- if current_url is defined %}
@@ -27,12 +28,16 @@
   <meta name="robots" content="noindex">
   {%- endif %}
   <link rel="icon" href="{{ get_url(path='favicon.svg') }}" type="image/svg+xml">
+  <link rel="preload" href="/fonts/cormorant-sc-600.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{{ get_url(path='css/tokens.css', cachebust=true) }}">
   <link rel="stylesheet" href="{{ get_url(path='css/site.css', cachebust=true) }}">
   <script>
     try {
-      const theme = new URLSearchParams(location.search).get("theme") || localStorage.getItem("theme");
+      const params = new URLSearchParams(location.search);
+      const theme = params.get("theme") || localStorage.getItem("theme");
       if ([{% for theme in config.extra.themes %}"{{ theme.id }}", {% endfor %}].includes(theme)) document.documentElement.dataset.theme = theme;
+      const mode = params.get("mode") || localStorage.getItem("mode");
+      if (["light", "dark"].includes(mode)) document.documentElement.dataset.mode = mode;
     } catch {}
   </script>
   {% block head %}{% endblock head %}
@@ -52,6 +57,7 @@
           <li><a href="{{ get_url(path='/about/') }}"{% if current_path is defined and "/about/" in current_path %} aria-current="page"{% endif %}>About</a></li>
         </ul>
       </nav>
+      <button class="icon-button mode-toggle" id="mode-toggle" aria-label="Light mode" aria-pressed="false" data-tooltip="Switch mode (M)"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10L6 3.07H14L18 10L14 16.93H6Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path class="dark-half" d="M2 10L6 3.07H10V16.93H6Z"/><path class="light-half" d="M18 10L14 3.07H10V16.93H14Z"/></svg></button>
     </div>
   </header>
 
@@ -64,13 +70,16 @@
   <footer class="site-footer">
     <div class="container">
       <span>© {{ now() | date(format="%Y") }} {{ config.extra.business.trade_name }} · <a data-mail>{{ config.extra.email | replace(from="@", to=" at ") }}</a> · <a href="{{ get_url(path='/legal/') }}">Legal &amp; privacy</a></span>
-      <label>Theme
-        <select id="theme-picker">
-          {%- for theme in config.extra.themes %}
-          <option value="{{ theme.id }}">{{ theme.name }}</option>
-          {%- endfor %}
-        </select>
-      </label>
+      <div class="footer-controls">
+        <button class="icon-button" id="mode-reset" aria-label="Clear mode override" data-tooltip="Clear mode override" hidden><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><rect x="2.5" y="3.5" width="15" height="10" rx="1"/><path d="M10 13.5V16.5M6.5 16.5H13.5" stroke-linecap="round"/></svg></button>
+        <label>Theme
+          <select id="theme-picker">
+            {%- for theme in config.extra.themes %}
+            <option value="{{ theme.id }}">{{ theme.name }}</option>
+            {%- endfor %}
+          </select>
+        </label>
+      </div>
     </div>
   </footer>
   <script>
@@ -79,18 +88,54 @@
       link.href = "mailto:" + email + (link.dataset.mail ? "?subject=" + encodeURIComponent(link.dataset.mail) : "");
       if (link.textContent === email.replace("@", " at ")) link.textContent = email;
     });
-    const picker = document.getElementById("theme-picker");
-    picker.value = document.documentElement.dataset.theme;
-    const setTheme = (theme) => {
-      document.documentElement.dataset.theme = picker.value = theme;
-      try { localStorage.setItem("theme", theme); } catch {}
+    const root = document.documentElement;
+    const transition = (update, origin) => {
+      if (!document.startViewTransition) return update();
+      const box = origin.getBoundingClientRect();
+      root.style.setProperty("--reveal-x", box.left + box.width / 2 + "px");
+      root.style.setProperty("--reveal-y", box.top + box.height / 2 + "px");
+      document.startViewTransition(update);
     };
+    const picker = document.getElementById("theme-picker");
+    picker.value = root.dataset.theme;
+    const setTheme = (theme) => transition(() => {
+      root.dataset.theme = picker.value = theme;
+      try { localStorage.setItem("theme", theme); } catch {}
+    }, picker);
     picker.addEventListener("change", () => setTheme(picker.value));
+    const modeToggle = document.getElementById("mode-toggle");
+    const systemLight = matchMedia("(prefers-color-scheme: light)");
+    const currentMode = () => root.dataset.mode || (systemLight.matches ? "light" : "dark");
+    const modeReset = document.getElementById("mode-reset");
+    const showMode = () => {
+      modeToggle.setAttribute("aria-pressed", currentMode() === "light");
+      modeToggle.dataset.tooltip = `Switch to ${currentMode() === "light" ? "dark" : "light"} mode (M)`;
+      modeReset.hidden = !root.dataset.mode;
+      modeReset.dataset.tooltip = `Clear ${root.dataset.mode} mode override`;
+      modeReset.setAttribute("aria-label", modeReset.dataset.tooltip);
+    };
+    const toggleMode = () => transition(() => {
+      root.dataset.mode = currentMode() === "light" ? "dark" : "light";
+      showMode();
+      try { localStorage.setItem("mode", root.dataset.mode); } catch {}
+    }, modeToggle);
+    showMode();
+    modeToggle.addEventListener("click", toggleMode);
+    modeReset.addEventListener("click", () => {
+      transition(() => {
+        delete root.dataset.mode;
+        try { localStorage.removeItem("mode"); } catch {}
+        showMode();
+      }, modeReset);
+      picker.focus({ preventScroll: true });
+    });
+    systemLight.addEventListener("change", showMode);
     const cycle = (values, current) => values[(values.indexOf(current) + 1) % values.length];
     document.addEventListener("keydown", (event) => {
       if (event.ctrlKey || event.metaKey || event.altKey || event.target.closest("input, select, textarea")) return;
       if (event.key === "s") setTheme(cycle([...picker.options].map((option) => option.value), picker.value));
-      if (event.key === "l") document.documentElement.dataset.logo = "cluster";
+      if (event.key === "m") toggleMode();
+      if (event.key === "l") root.dataset.logo = "cluster";
     });
   </script>
 </body>
