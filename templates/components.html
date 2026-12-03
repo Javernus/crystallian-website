@@ -12,5 +12,9 @@
 {% endcomponent project_card %}
 
 {% component tier(level, max=4, label="Level") %}
-<article class="card tier" style="--tier: {{ level / max }}"><span class="tier-gems" role="img" aria-label="{{ label }} {{ level }} of {{ max }}">{% for i in range(end=level) %}◆{% endfor %}<span class="off">{% for i in range(start=level, end=max) %}◇{% endfor %}</span></span>{{ body }}</article>
+<span class="tier" role="img" aria-label="{{ label }} {{ level }} of {{ max }}">{% for i in range(end=level) %}◆{% endfor %}<span class="off">{% for i in range(start=level, end=max) %}◇{% endfor %}</span></span>
 {% endcomponent tier %}
+
+{% component button(href="", mail=false, subject="", shape="facet", variant="primary", size="normal", tinted=false) %}
+<a class="button{% if shape == "notch" %} notch{% endif %}{% if variant == "secondary" %} secondary{% endif %}{% if size == "small" %} small{% endif %}{% if tinted %} tinted{% endif %}"{% if href %} href="{{ href }}"{% endif %}{% if mail %} data-mail="{{ subject }}"{% endif %}>{{ body }}</a>
+{% endcomponent button %}

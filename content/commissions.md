@@ -12,4 +12,4 @@ Rather have a second pair of eyes than a pair of hands? I consult on architectur
 
 A rough idea is enough to start. Tell me what you need, and I'll tell you what it takes.
 
-<p class="button-row"><a class="button" data-mail="Commission">Mail me</a></p>
+<p class="button-row">{% <button mail={true} subject="Commission"> %}Mail me{% </button> %}</p>

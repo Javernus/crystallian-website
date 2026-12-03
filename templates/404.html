@@ -1,9 +1,13 @@
 {% extends "base.html" %}
 {% block content %}
-<section class="hero">
-  <p class="eyebrow">404</p>
+<section class="not-found">
+  {% include "partials/logo.html" %}
+  <p class="eyebrow">Error 404</p>
   <h1>This facet is missing</h1>
-  <p class="lead">This page doesn't exist. Yet.</p>
-  <a class="button" href="{{ get_url(path='/') }}">Back home</a>
+  <p class="lead">Oops. You weren't supposed to see this crystal.</p>
+  <div class="button-row">
+    {% <button href={get_url(path='/')}> %}Home{% </button> %}
+    {% <button href={get_url(path='/projects/')} variant="secondary"> %}Projects{% </button> %}
+  </div>
 </section>
 {% endblock content %}

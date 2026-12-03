@@ -90,27 +90,59 @@ main { flex: 1; padding-block: var(--space-5) var(--space-7); }
 .hero h1 { margin-bottom: var(--space-2); }
 .hero .subtitle { font-family: var(--font-display); font-weight: var(--heading-weight); text-transform: var(--heading-case); letter-spacing: var(--heading-tracking); font-size: var(--step-2); margin-bottom: var(--space-4); }
 .hero .lead { font-size: var(--step-1); color: var(--text-muted); max-width: 44ch; margin-bottom: var(--space-5); }
+.not-found { display: grid; justify-items: center; text-align: center; padding-block: var(--space-7); }
+.not-found svg { width: clamp(7rem, 14vw, 10rem); height: auto; margin-bottom: var(--space-4); }
+.not-found .logo-trillion path[d^="M23.26"] { fill: none !important; stroke: var(--text-muted); stroke-width: 0.3; stroke-dasharray: 0.8 0.6; stroke-opacity: 0.5; }
+.not-found .lead { font-size: var(--step-1); color: var(--text-muted); margin-bottom: var(--space-5); }
+.not-found .button-row { justify-content: center; }
 
 .section { margin-top: var(--space-7); }
 .section > h2 { margin-bottom: var(--space-4); }
 
-.button-row { display: flex; gap: var(--space-3); flex-wrap: wrap; }
+.button-row { display: flex; gap: var(--space-3); flex-wrap: wrap; align-items: center; }
 .button {
+  --frame-colour: color-mix(in oklab, var(--accent) 65%, transparent);
+  --s0: polygon(0.8372em 0, calc(100% - 0.8372em) 0, 100% 50%, calc(100% - 0.8372em) 100%, 0.8372em 100%, 0 50%);
+  --s4: polygon(calc(0.8372em + 2.31px) 4.0px, calc(100% - 0.8372em - 2.31px) 4.0px, calc(100% - 4.619px) 50%, calc(100% - 0.8372em - 2.31px) calc(100% - 4.0px), calc(0.8372em + 2.31px) calc(100% - 4.0px), 4.619px 50%);
+  --frame: polygon(0.8372em 0, calc(100% - 0.8372em) 0, 100% 50%, calc(100% - 0.8372em) 100%, 0.8372em 100%, 0 50%, 0.8372em 0, 1.155px 50%, calc(0.8372em + 0.577px) calc(100% - 1.0px), calc(100% - 0.8372em - 0.577px) calc(100% - 1.0px), calc(100% - 1.155px) 50%, calc(100% - 0.8372em - 0.577px) 1.0px, calc(0.8372em + 0.577px) 1.0px, 1.155px 50%, 0.8372em 0, calc(100.0% - 3.5px) calc(50% - 6.062px), 100% 50%, calc(100.0% - 3.5px) calc(50% + 6.062px), calc(100.0% - 5.81px) calc(50% + 6.062px), calc(100% - 2.309px) 50%, calc(100.0% - 5.81px) calc(50% - 6.062px), calc(100.0% - 3.5px) calc(50% - 6.062px), 0.8372em 0, 3.5px calc(50% + 6.062px), 0 50%, 3.5px calc(50% - 6.062px), 5.81px calc(50% - 6.062px), 2.309px 50%, 5.81px calc(50% + 6.062px), 3.5px calc(50% + 6.062px), 0.8372em 0);
+  --frame-pressed: polygon(calc(0.8372em + 1.155px) 2.0px, calc(100% - 0.8372em - 1.155px) 2.0px, calc(100% - 2.309px) 50%, calc(100% - 0.8372em - 1.155px) calc(100% - 2.0px), calc(0.8372em + 1.155px) calc(100% - 2.0px), 2.309px 50%, calc(0.8372em + 1.155px) 2.0px, 3.464px 50%, calc(0.8372em + 1.732px) calc(100% - 3.0px), calc(100% - 0.8372em - 1.732px) calc(100% - 3.0px), calc(100% - 3.464px) 50%, calc(100% - 0.8372em - 1.732px) 3.0px, calc(0.8372em + 1.732px) 3.0px, 3.464px 50%, calc(0.8372em + 1.155px) 2.0px, calc(100.0% - 5.81px) calc(50% - 6.062px), calc(100% - 2.309px) 50%, calc(100.0% - 5.81px) calc(50% + 6.062px), calc(100.0% - 8.119px) calc(50% + 6.062px), calc(100% - 4.619px) 50%, calc(100.0% - 8.119px) calc(50% - 6.062px), calc(100.0% - 5.81px) calc(50% - 6.062px), calc(0.8372em + 1.155px) 2.0px, 5.81px calc(50% + 6.062px), 2.309px 50%, 5.81px calc(50% - 6.062px), 8.119px calc(50% - 6.062px), 4.619px 50%, 8.119px calc(50% + 6.062px), 5.81px calc(50% + 6.062px), calc(0.8372em + 1.155px) 2.0px);
+  --frame-focus: polygon(0.8372em 0, calc(100% - 0.8372em) 0, 100% 50%, calc(100% - 0.8372em) 100%, 0.8372em 100%, 0 50%, 0.8372em 0, 2.309px 50%, calc(0.8372em + 1.155px) calc(100% - 2.0px), calc(100% - 0.8372em - 1.155px) calc(100% - 2.0px), calc(100% - 2.309px) 50%, calc(100% - 0.8372em - 1.155px) 2.0px, calc(0.8372em + 1.155px) 2.0px, 2.309px 50%, 0.8372em 0, calc(100.0% - 3.5px) calc(50% - 6.062px), 100% 50%, calc(100.0% - 3.5px) calc(50% + 6.062px), calc(100.0% - 5.81px) calc(50% + 6.062px), calc(100% - 2.309px) 50%, calc(100.0% - 5.81px) calc(50% - 6.062px), calc(100.0% - 3.5px) calc(50% - 6.062px), 0.8372em 0, 3.5px calc(50% + 6.062px), 0 50%, 3.5px calc(50% - 6.062px), 5.81px calc(50% - 6.062px), 2.309px 50%, 5.81px calc(50% + 6.062px), 3.5px calc(50% + 6.062px), 0.8372em 0);
+  --ring4: polygon(evenodd, calc(0.8372em + 2.31px) 4.0px, calc(100% - 0.8372em - 2.31px) 4.0px, calc(100% - 4.619px) 50%, calc(100% - 0.8372em - 2.31px) calc(100% - 4.0px), calc(0.8372em + 2.31px) calc(100% - 4.0px), 4.619px 50%, calc(0.8372em + 2.31px) 4.0px, calc(0.8372em + 2.887px) 5.0px, calc(100% - 0.8372em - 2.887px) 5.0px, calc(100% - 5.774px) 50%, calc(100% - 0.8372em - 2.887px) calc(100% - 5.0px), calc(0.8372em + 2.887px) calc(100% - 5.0px), 5.774px 50%, calc(0.8372em + 2.887px) 5.0px);
+  --corners: linear-gradient(var(--accent-2), var(--accent-2)) right 0 center / 50% 12.124px no-repeat, linear-gradient(var(--accent-2), var(--accent-2)) left 0 center / 50% 12.124px no-repeat;
+  position: relative;
+  isolation: isolate;
   display: inline-block;
-  padding: 0.7em 1.3em;
-  border-radius: var(--radius);
-  border: var(--border-width) var(--border-style) var(--accent);
-  background: var(--button-bg);
-  color: var(--on-accent);
+  padding: 0.7em 2.1em;
+  line-height: 1.5;
+  color: var(--text);
   font-weight: 600;
   text-decoration: none;
-  box-shadow: var(--button-shadow);
-  transition: transform 60ms ease, box-shadow 60ms ease, filter 120ms ease;
+  clip-path: var(--s0);
+  background: radial-gradient(ellipse 70% 90% at 50% 130%, color-mix(in oklab, var(--accent) 45%, transparent), transparent);
 }
-.button:hover { color: var(--on-accent); filter: brightness(1.1); }
-.button:active { transform: var(--button-press); box-shadow: var(--button-shadow-pressed); }
-.button.ghost { background: var(--bg); color: var(--accent); }
-.button.ghost:hover { background: color-mix(in oklab, var(--accent) 12%, var(--bg)); color: var(--accent); }
+.button.notch {
+  --s0: polygon(1.35em 0, 100% 0, 100% calc(100% - 1.35em), calc(100% - 1.35em) 100%, 0 100%, 0 1.35em);
+  --s4: polygon(calc(1.35em + 1.657px) 4.0px, calc(100% - 4.0px) 4.0px, calc(100% - 4.0px) calc(100% - 1.35em - 1.657px), calc(100% - 1.35em - 1.657px) calc(100% - 4.0px), 4.0px calc(100% - 4.0px), 4.0px calc(1.35em + 1.657px));
+  --frame: polygon(1.35em 0, 100% 0, 100% calc(100% - 1.35em), calc(100% - 1.35em) 100%, 0 100%, 0 1.35em, 1.35em 0, 1.0px calc(1.35em + 0.414px), 1.0px calc(100% - 1.0px), calc(100% - 1.35em - 0.414px) calc(100% - 1.0px), calc(100% - 1.0px) calc(100% - 1.35em - 0.414px), calc(100% - 1.0px) 1.0px, calc(1.35em + 0.414px) 1.0px, 1.0px calc(1.35em + 0.414px), 1.35em 0);
+  --frame-pressed: polygon(calc(1.35em + 0.828px) 2.0px, calc(100% - 2.0px) 2.0px, calc(100% - 2.0px) calc(100% - 1.35em - 0.828px), calc(100% - 1.35em - 0.828px) calc(100% - 2.0px), 2.0px calc(100% - 2.0px), 2.0px calc(1.35em + 0.828px), calc(1.35em + 0.828px) 2.0px, 3.0px calc(1.35em + 1.243px), 3.0px calc(100% - 3.0px), calc(100% - 1.35em - 1.243px) calc(100% - 3.0px), calc(100% - 3.0px) calc(100% - 1.35em - 1.243px), calc(100% - 3.0px) 3.0px, calc(1.35em + 1.243px) 3.0px, 3.0px calc(1.35em + 1.243px), calc(1.35em + 0.828px) 2.0px);
+  --frame-focus: polygon(1.35em 0, 100% 0, 100% calc(100% - 1.35em), calc(100% - 1.35em) 100%, 0 100%, 0 1.35em, 1.35em 0, 2.0px calc(1.35em + 0.828px), 2.0px calc(100% - 2.0px), calc(100% - 1.35em - 0.828px) calc(100% - 2.0px), calc(100% - 2.0px) calc(100% - 1.35em - 0.828px), calc(100% - 2.0px) 2.0px, calc(1.35em + 0.828px) 2.0px, 2.0px calc(1.35em + 0.828px), 1.35em 0);
+  --ring4: polygon(evenodd, calc(1.35em + 1.657px) 4.0px, calc(100% - 4.0px) 4.0px, calc(100% - 4.0px) calc(100% - 1.35em - 1.657px), calc(100% - 1.35em - 1.657px) calc(100% - 4.0px), 4.0px calc(100% - 4.0px), 4.0px calc(1.35em + 1.657px), calc(1.35em + 1.657px) 4.0px, calc(1.35em + 2.071px) 5.0px, calc(100% - 5.0px) 5.0px, calc(100% - 5.0px) calc(100% - 1.35em - 2.071px), calc(100% - 1.35em - 2.071px) calc(100% - 5.0px), 5.0px calc(100% - 5.0px), 5.0px calc(1.35em + 2.071px), calc(1.35em + 2.071px) 5.0px);
+  --corners: linear-gradient(transparent, transparent);
+  padding-inline: 2em;
+}
+.button.small { font-size: var(--step--1); padding-inline: 1.8em; }
+.button::before, .button::after { content: ""; position: absolute; inset: 0; z-index: -1; }
+.button::before { clip-path: var(--frame); background: var(--corners), var(--frame-colour); transition: clip-path 90ms ease; }
+.button::after { clip-path: var(--ring4); background: linear-gradient(100deg, var(--accent-2), var(--accent) 60%); }
+.button:hover { color: var(--text); background: linear-gradient(color-mix(in oklab, var(--accent) 12%, transparent), color-mix(in oklab, var(--accent) 12%, transparent)), radial-gradient(ellipse 70% 90% at 50% 130%, color-mix(in oklab, var(--accent) 45%, transparent), transparent); }
+.button:active::before { clip-path: var(--frame-pressed); }
+.button:focus-visible { outline: none; }
+.button:focus-visible::before { --frame-colour: var(--accent-2); clip-path: var(--frame-focus); }
+.button.secondary { --frame-colour: color-mix(in oklab, var(--accent) 25%, oklab(80% 0 0 / 0.16)); color: color-mix(in oklab, var(--accent) 30%, var(--text-muted)); background: none; }
+.button.secondary::after { background: color-mix(in oklab, color-mix(in oklab, var(--accent) 50%, oklab(78% 0 0)) 55%, transparent); }
+.button.secondary:hover { color: var(--text); background: oklab(80% 0 0 / 0.06); }
+.button.tinted::after { background: linear-gradient(100deg, var(--highlight), var(--accent-2) 35%, var(--accent) 65%, var(--highlight-2, var(--highlight))); }
+.button.secondary.tinted::after { background: linear-gradient(100deg, color-mix(in oklab, var(--highlight) 60%, transparent), color-mix(in oklab, var(--accent) 50%, transparent) 50%, color-mix(in oklab, var(--highlight-2, var(--highlight)) 60%, transparent)); }
 
 .grid { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); }
 @media (max-width: 71.5rem) { .grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, max(16rem, 34%)), 1fr)); } }
@@ -148,9 +180,8 @@ main { flex: 1; padding-block: var(--space-5) var(--space-7); }
 .details dd { margin: 0; }
 
 .tiers { display: grid; gap: var(--space-3); grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); margin: var(--space-4) 0 var(--space-5); }
-.tier { border-color: color-mix(in oklab, var(--accent) calc(var(--tier) * 100%), var(--border)); }
-.tier-gems { color: var(--accent); letter-spacing: 0.15em; font-size: var(--step-1); line-height: 1; margin-bottom: var(--space-2); }
-.tier-gems .off { color: var(--border); }
+.tier { color: var(--accent); letter-spacing: 0.15em; font-size: var(--step-1); line-height: 1; margin-bottom: var(--space-2); }
+.tier .off { color: var(--border); }
 pre { margin: 0 0 var(--space-4); padding: var(--space-3) var(--space-4); overflow-x: auto; background: var(--surface); border: var(--line); border-radius: var(--radius); font-size: var(--step--1); line-height: 1.6; }
 code { font-family: var(--font-mono); }
 .footnote-reference { line-height: 0; margin-left: 0.1em; }

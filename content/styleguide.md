@@ -8,4 +8,4 @@ template = "styleguide.html"
 noindex = true
 +++
 
-Every colour, font and shape on this site comes from the tokens in `static/css/tokens.css`. Change a token once and it updates everywhere. Switch themes in the footer to compare them.
+Every colour, font and shape on this site comes from the tokens in `static/css/tokens.css`. Change a token once and it updates everywhere. Switch themes in the footer.

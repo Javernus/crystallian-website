@@ -32,7 +32,7 @@
   <script>
     try {
       const theme = new URLSearchParams(location.search).get("theme") || localStorage.getItem("theme");
-      if (theme) document.documentElement.dataset.theme = theme;
+      if ([{% for theme in config.extra.themes %}"{{ theme.id }}", {% endfor %}].includes(theme)) document.documentElement.dataset.theme = theme;
     } catch {}
   </script>
   {% block head %}{% endblock head %}
@@ -66,12 +66,8 @@
       <span>© {{ now() | date(format="%Y") }} {{ config.extra.business.trade_name }} · <a data-mail>{{ config.extra.email | replace(from="@", to=" at ") }}</a> · <a href="{{ get_url(path='/legal/') }}">Legal &amp; privacy</a></span>
       <label>Theme
         <select id="theme-picker">
-          {%- for round in config.extra.theme_rounds %}
-          <optgroup label="{{ round.name }}">
-            {%- for theme in round.themes %}
-            <option value="{{ theme.id }}">{{ theme.name }}</option>
-            {%- endfor %}
-          </optgroup>
+          {%- for theme in config.extra.themes %}
+          <option value="{{ theme.id }}">{{ theme.name }}</option>
           {%- endfor %}
         </select>
       </label>
@@ -93,7 +89,7 @@
     const cycle = (values, current) => values[(values.indexOf(current) + 1) % values.length];
     document.addEventListener("keydown", (event) => {
       if (event.ctrlKey || event.metaKey || event.altKey || event.target.closest("input, select, textarea")) return;
-      if (event.key === "s") setTheme(cycle(["shard", "shard-blue", "shard-mix"], picker.value));
+      if (event.key === "s") setTheme(cycle([...picker.options].map((option) => option.value), picker.value));
       if (event.key === "l") document.documentElement.dataset.logo = "cluster";
     });
   </script>

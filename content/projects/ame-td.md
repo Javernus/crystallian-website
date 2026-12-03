@@ -24,10 +24,10 @@ Beneath everything runs *flow*. Where it stops, it crystallises into Ame. With a
 ## Difficulty
 
 <div class="tiers">
-{% <tier level={1} label="Difficulty"> %}<h3>Stable</h3><p class="muted">A gentler current. Your power grows quicker, the hordes grow slower and Dread loses some of its bite.</p>{% </tier> %}
-{% <tier level={2} label="Difficulty"> %}<h3>Vigilant</h3><p class="muted">The journey as intended.</p>{% </tier> %}
-{% <tier level={3} label="Difficulty"> %}<h3>Treacherous</h3><p class="muted">Tougher hordes, fewer skill points and slower levelling. Banishing costs more, too.</p>{% </tier> %}
-{% <tier level={4} label="Difficulty"> %}<h3>Rushed</h3><p class="muted">Treacherous, without the time to think. Faster waves, little time to set up camp and no pause button.</p>{% </tier> %}
+<article class="card pillar">{{ <tier level={1} label="Difficulty" /> }}<h3>Stable</h3><p class="muted">A gentler current. Your power grows quicker, the hordes grow slower and Dread loses some of its bite.</p></article>
+<article class="card pillar">{{ <tier level={2} label="Difficulty" /> }}<h3>Vigilant</h3><p class="muted">The journey as intended.</p></article>
+<article class="card pillar">{{ <tier level={3} label="Difficulty" /> }}<h3>Treacherous</h3><p class="muted">Tougher hordes, fewer skill points and slower levelling. Banishing costs more, too.</p></article>
+<article class="card pillar">{{ <tier level={4} label="Difficulty" /> }}<h3>Rushed</h3><p class="muted">Treacherous, without the time to think. Faster waves, little time to set up camp and no pause button.</p></article>
 </div>
 
 <p class="callout">Ame TD is in development, so all of this may change. Want to know when there's something to see? <a data-mail="Ame TD">Drop me a line</a>.</p>

@@ -10,7 +10,7 @@ image = "img/ex-nihilo.png"
 
 Ex Nihilo is a cooperative card game for 2 to 5 players, right in your browser. You see everyone's cards except your own, so you'll lean on your friends' hints to play the right card at the right time. No downloads, no accounts, just a four-letter code.
 
-<p class="button-row"><a class="button" href="https://ex-nihilo.javernus.com">Play Ex Nihilo</a></p>
+<p class="button-row">{% <button href="https://ex-nihilo.javernus.com"> %}Play Ex Nihilo{% </button> %}</p>
 
 <figure class="figure"><img src="/img/ex-nihilo.png" alt="A hand of five Ex Nihilo cards fanned out, each showing pixel-art artwork, its colour and its number, with hint markers"></figure>
 
