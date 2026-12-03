@@ -1,0 +1,16 @@
+{% component project_card(project) %}
+<article class="card">
+  {%- if project.extra.image %}
+  <div class="card-image"><img src="{{ get_url(path=project.extra.image) }}" alt="" loading="lazy"></div>
+  {%- else %}
+  <div class="card-image card-plate" aria-hidden="true">{{ project.title[:1] | upper }}</div>
+  {%- endif %}
+  <span class="badge">{{ project.extra.status }}</span>
+  <h3><a class="stretched" href="{{ project.permalink }}">{{ project.title }}</a></h3>
+  <p class="muted">{{ project.description }}</p>
+</article>
+{% endcomponent project_card %}
+
+{% component tier(level, max=4, label="Level") %}
+<article class="card tier" style="--tier: {{ level / max }}"><span class="tier-gems" role="img" aria-label="{{ label }} {{ level }} of {{ max }}">{% for i in range(end=level) %}◆{% endfor %}<span class="off">{% for i in range(start=level, end=max) %}◇{% endfor %}</span></span>{{ body }}</article>
+{% endcomponent tier %}

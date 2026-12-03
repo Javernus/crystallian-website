@@ -1,0 +1,45 @@
+{% extends "page.html" %}
+{% block content %}
+<div class="prose">
+  <p class="eyebrow">Design system</p>
+  <h1>{{ page.title }}</h1>
+  {{ page.content | safe }}
+</div>
+
+<section class="section">
+  <h2>Colour tokens</h2>
+  <div class="swatches">
+    {%- for token in ["bg", "surface", "surface-2", "border", "text", "text-muted", "accent", "accent-2", "on-accent", "accent-soft"] %}
+    <div class="swatch"><span style="background: var(--{{ token }})"></span><code>--{{ token }}</code></div>
+    {%- endfor %}
+  </div>
+</section>
+
+<section class="section">
+  <h2>Typography</h2>
+  <h1>Heading one</h1>
+  <h2>Heading two</h2>
+  <h3>Heading three</h3>
+  <p class="eyebrow">Eyebrow label</p>
+  <p class="prose">Body text. A lone wizard strolls the lands of Ke'ith in the aftermath of a century of war. <a href="#">This is a link.</a> <span class="muted">This is muted text.</span></p>
+  <p><span class="gradient-text" style="font-size: var(--step-3); font-family: var(--font-display)">Gradient text</span></p>
+</section>
+
+<section class="section">
+  <h2>Components</h2>
+  <div class="button-row" style="margin-bottom: var(--space-4)">
+    <a class="button" href="#">Primary button</a>
+    <a class="button ghost" href="#">Ghost button</a>
+  </div>
+  <div class="grid" style="margin-bottom: var(--space-4)">
+    <article class="card"><span class="badge">Badge</span><h3>Card</h3><p class="muted">Cards hold projects and other grouped content.</p></article>
+    <article class="card"><span class="badge">Linked</span><h3><a class="stretched" href="#">Linked card</a></h3><p class="muted">The whole card is clickable.</p></article>
+  </div>
+  <div class="grid" style="margin-bottom: var(--space-4)">
+    <article class="card pillar"><h3>Feature card</h3><p class="muted">Feature cards introduce what I make. Add <code>pillar</code> to a card.</p></article>
+    {% <tier level={3} max={5}> %}<h3>Tier card</h3><p class="muted">Tier cards rank options, such as difficulty levels. Use the <code>tier</code> component with a <code>level</code>, and optionally a <code>max</code> and <code>label</code>.</p>{% </tier> %}
+  </div>
+  <p class="callout">A callout highlights a note or a warning.</p>
+  <dl class="details"><dt>Term</dt><dd>Definition</dd><dt>Another</dt><dd>Value</dd></dl>
+</section>
+{% endblock content %}

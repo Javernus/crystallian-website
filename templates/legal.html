@@ -1,0 +1,19 @@
+{% extends "page.html" %}
+{% block content %}
+{%- set business = config.extra.business %}
+<article class="prose">
+  <h1>{{ page.title }}</h1>
+  <h2>Business details</h2>
+  <dl class="details">
+    <dt>Trade name</dt><dd>{{ business.trade_name }}</dd>
+    <dt>Owner</dt><dd>{{ business.owner }}</dd>
+    <dt>Legal form</dt><dd>{{ business.legal_form }}</dd>
+    {%- if business.kvk %}<dt>KvK number</dt><dd>{{ business.kvk }}</dd>{% endif %}
+    {%- if business.vat %}<dt>VAT number</dt><dd>{{ business.vat }}</dd>{% endif %}
+    {%- if business.address %}<dt>Address</dt><dd>{{ business.address }}</dd>{% endif %}
+    <dt>Country</dt><dd>{{ business.country }}</dd>
+    <dt>Email</dt><dd><a data-mail>{{ config.extra.email | replace(from="@", to=" at ") }}</a></dd>
+  </dl>
+  {{ page.content | safe }}
+</article>
+{% endblock content %}

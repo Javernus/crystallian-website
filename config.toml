@@ -1,0 +1,51 @@
+base_url = "https://crystallian.pages.dev"
+title = "Crystallian"
+description = "Crystallian is a one-person games and software studio from the Netherlands."
+default_language = "en"
+compile_sass = false
+build_search_index = false
+
+[markdown]
+smart_punctuation = true
+bottom_footnotes = true
+
+[extra]
+email = "info@javernus.com"
+founder = "Jake Jonathans"
+default_theme = "lattice"
+theme_rounds = [
+  { name = "Round 3", themes = [
+    { id = "lattice", name = "Lattice" },
+    { id = "geode", name = "Geode" },
+    { id = "aurora", name = "Aurora" },
+    { id = "shard", name = "Shard" },
+    { id = "shard-blue", name = "Shard (blue)" },
+    { id = "shard-mix", name = "Shard (blue + red)" },
+  ] },
+  { name = "Round 2", themes = [
+    { id = "flowscape", name = "Flowscape" },
+    { id = "facet", name = "Facet" },
+    { id = "chronicle", name = "Chronicle" },
+    { id = "grimoire", name = "Grimoire" },
+    { id = "eclipse", name = "Eclipse" },
+    { id = "ashen", name = "Ashen" },
+  ] },
+  { name = "Round 1", themes = [
+    { id = "prism", name = "Prism" },
+    { id = "argent", name = "Argent" },
+    { id = "phosphor", name = "Phosphor" },
+    { id = "cartridge", name = "Cartridge" },
+    { id = "synthwave", name = "Synthwave" },
+    { id = "blueprint", name = "Blueprint" },
+    { id = "obsidian", name = "Obsidian" },
+  ] },
+]
+
+[extra.business]
+trade_name = "Crystallian"
+owner = "Jake Jongejans"
+legal_form = "Sole proprietorship (eenmanszaak)"
+country = "The Netherlands"
+kvk = ""
+vat = ""
+address = ""

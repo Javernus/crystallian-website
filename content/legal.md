@@ -1,0 +1,16 @@
++++
+title = "Legal & privacy"
+description = "Business details and privacy statement for Crystallian."
+path = "legal"
+template = "legal.html"
++++
+
+## Privacy
+
+No cookies, no analytics, no trackers. This website doesn't collect personal data.
+
+- **Theme preference.** If you pick a theme, your choice is stored in your browser's local storage so it sticks between visits. It never leaves your device.
+- **Hosting.** The hosting provider may briefly process technical data, such as your IP address, to deliver pages and fend off abuse.
+- **Email.** If you email me, I use your address and message only to reply, and never share them.
+
+Questions about your data? Email <a data-mail>info at javernus.com</a>. You also have the right to lodge a complaint with the Dutch Data Protection Authority ([Autoriteit Persoonsgegevens](https://autoriteitpersoonsgegevens.nl)).
