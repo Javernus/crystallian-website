@@ -11,7 +11,7 @@
     <p class="subtitle">Games and software, <span class="gradient-text">cut to taste.</span></p>
     <p class="lead">Rough ideas. Meticulous work. Flawless finish.</p>
     <div class="button-row">
-      {% <button href={get_url(path='/projects/')}> %}Projects{% </button> %}
+      {% <button href={get_url(path='/projects/', trailing_slash=true)}> %}Projects{% </button> %}
       {% <button mail={true} variant="secondary"> %}Mail me{% </button> %}
     </div>
   </div>
@@ -42,11 +42,23 @@
   </div>
 </section>
 
+{%- set blog = get_section(path="blog/_index.md") %}
+{%- if blog.pages | length >= 3 %}
+<section class="section">
+  <h2>Latest posts</h2>
+  <div class="grid latest-posts">
+    {%- for post in blog.pages[:3] %}
+    {{ <post_card post={post} /> }}
+    {%- endfor %}
+  </div>
+</section>
+{%- endif %}
+
 <section class="section">
   <h2>Need something built?</h2>
   <div class="prose">
     <p>I write software for hire, mostly behind the scenes: backends, services and systems that need to keep running. Consulting, too. Tell me what you need and I'll tell you what it takes.</p>
   </div>
-  {% <button href={get_url(path='/commissions/')}> %}Commissions{% </button> %}
+  {% <button href={get_url(path='/commissions/', trailing_slash=true)}> %}Commissions{% </button> %}
 </section>
 {% endblock content %}

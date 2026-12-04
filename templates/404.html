@@ -6,8 +6,8 @@
   <h1>This facet is missing</h1>
   <p class="lead">Oops. You weren't supposed to see this crystal.</p>
   <div class="button-row">
-    {% <button href={get_url(path='/')}> %}Home{% </button> %}
-    {% <button href={get_url(path='/projects/')} variant="secondary"> %}Projects{% </button> %}
+    {% <button href={get_url(path='/', trailing_slash=true)}> %}Home{% </button> %}
+    {% <button href={get_url(path='/projects/', trailing_slash=true)} variant="secondary"> %}Projects{% </button> %}
   </div>
 </section>
 {% endblock content %}

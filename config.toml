@@ -1,13 +1,20 @@
 base_url = "https://crystallian.pages.dev"
 title = "Crystallian"
+author = "Jake Jonathans"
 description = "Crystallian is a one-person games and software studio from the Netherlands."
 default_language = "en"
 compile_sass = false
 build_search_index = false
+taxonomies = [{ name = "tags", feed = true }]
+feed_filenames = ["atom.xml", "rss.xml", "feed.json", "posts.json"]
 
 [markdown]
 smart_punctuation = true
 bottom_footnotes = true
+
+[markdown.highlighting]
+light_theme = "rose-pine-dawn"
+dark_theme = "rose-pine-moon"
 
 [extra]
 email = "info@javernus.com"

@@ -27,11 +27,15 @@
   {%- if page?.extra?.noindex %}
   <meta name="robots" content="noindex">
   {%- endif %}
+  <link rel="alternate" type="application/rss+xml" title="{{ config.title }} blog (RSS)" href="{{ get_url(path='/blog/rss.xml') }}">
+  <link rel="alternate" type="application/atom+xml" title="{{ config.title }} blog (Atom)" href="{{ get_url(path='/blog/atom.xml') }}">
+  <link rel="alternate" type="application/feed+json" title="{{ config.title }} blog (JSON Feed)" href="{{ get_url(path='/blog/feed.json') }}">
   <link rel="icon" href="{{ get_url(path='favicon.svg') }}" type="image/svg+xml">
   <link rel="preload" href="/fonts/cormorant-sc-600.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{{ get_url(path='css/tokens.css', cachebust=true) }}">
   <link rel="stylesheet" href="{{ get_url(path='css/site.css', cachebust=true) }}">
   <script>
+    document.documentElement.classList.add("js");
     try {
       const params = new URLSearchParams(location.search);
       const theme = params.get("theme") || localStorage.getItem("theme");
@@ -47,14 +51,15 @@
   <header class="site-header">
     <div class="container">
       {%- if current_path is not defined or current_path != "/" %}
-      <a class="wordmark" href="{{ get_url(path='/') }}">{% include "partials/logo.html" %}{{ config.title }}</a>
+      <a class="wordmark" href="{{ get_url(path='/', trailing_slash=true) }}">{% include "partials/logo.html" %}{{ config.title }}</a>
       {%- endif %}
       <nav aria-label="Main">
         <button class="menu-button" popovertarget="site-menu" aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="1.5"/></svg></button>
         <ul class="nav" id="site-menu" popover>
-          <li><a href="{{ get_url(path='/projects/') }}"{% if current_path is defined and "/projects/" in current_path %} aria-current="page"{% endif %}>Projects</a></li>
-          <li><a href="{{ get_url(path='/commissions/') }}"{% if current_path is defined and "/commissions/" in current_path %} aria-current="page"{% endif %}>Commissions</a></li>
-          <li><a href="{{ get_url(path='/about/') }}"{% if current_path is defined and "/about/" in current_path %} aria-current="page"{% endif %}>About</a></li>
+          <li><a href="{{ get_url(path='/projects/', trailing_slash=true) }}"{% if current_path is defined and "/projects/" in current_path %} aria-current="page"{% endif %}>Projects</a></li>
+          <li><a href="{{ get_url(path='/blog/', trailing_slash=true) }}"{% if current_path is defined and "/blog/" in current_path %} aria-current="page"{% endif %}>Blog</a></li>
+          <li><a href="{{ get_url(path='/commissions/', trailing_slash=true) }}"{% if current_path is defined and "/commissions/" in current_path %} aria-current="page"{% endif %}>Commissions</a></li>
+          <li><a href="{{ get_url(path='/about/', trailing_slash=true) }}"{% if current_path is defined and "/about/" in current_path %} aria-current="page"{% endif %}>About</a></li>
         </ul>
       </nav>
       <button class="icon-button mode-toggle" id="mode-toggle" aria-label="Light mode" aria-pressed="false" data-tooltip="Switch mode (M)"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10L6 3.07H14L18 10L14 16.93H6Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path class="dark-half" d="M2 10L6 3.07H10V16.93H6Z"/><path class="light-half" d="M18 10L14 3.07H10V16.93H14Z"/></svg></button>
@@ -69,7 +74,7 @@
 
   <footer class="site-footer">
     <div class="container">
-      <span>© {{ now() | date(format="%Y") }} {{ config.extra.business.trade_name }} · <a data-mail>{{ config.extra.email | replace(from="@", to=" at ") }}</a> · <a href="{{ get_url(path='/legal/') }}">Legal &amp; privacy</a></span>
+      <span>© {{ now() | date(format="%Y") }} {{ config.extra.business.trade_name }} · <a data-mail>{{ config.extra.email | replace(from="@", to=" at ") }}</a> · <a href="{{ get_url(path='/legal/', trailing_slash=true) }}">Legal &amp; privacy</a></span>
       <div class="footer-controls">
         <button class="icon-button" id="mode-reset" aria-label="Clear mode override" data-tooltip="Clear mode override" hidden><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><rect x="2.5" y="3.5" width="15" height="10" rx="1"/><path d="M10 13.5V16.5M6.5 16.5H13.5" stroke-linecap="round"/></svg></button>
         <label>Theme
