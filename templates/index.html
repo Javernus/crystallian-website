@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% block head %}
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "Organization", "name": "{{ config.title }}", "url": "{{ config.base_url }}", "founder": {"@type": "Person", "name": "{{ config.extra.founder }}"}}
+{"@context": "https://schema.org", "@type": "Organization", "name": {{ config.title | json_encode | safe }}, "url": {{ config.base_url | json_encode | safe }}, "founder": {"@type": "Person", "name": {{ config.author | json_encode | safe }}}}
 </script>
 {% endblock head %}
 {% block content %}

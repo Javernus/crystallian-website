@@ -1,4 +1,4 @@
-{% extends "page.html" %}
+{% extends "base.html" %}
 {% block content %}
 {%- set business = config.extra.business %}
 <article class="prose">
@@ -12,7 +12,7 @@
     {%- if business.vat %}<dt>VAT number</dt><dd>{{ business.vat }}</dd>{% endif %}
     {%- if business.address %}<dt>Address</dt><dd>{{ business.address }}</dd>{% endif %}
     <dt>Country</dt><dd>{{ business.country }}</dd>
-    <dt>Email</dt><dd><a data-mail>{{ config.extra.email | replace(from="@", to=" at ") }}</a></dd>
+    <dt>Email</dt><dd><a data-mail data-mail-reveal>Show address</a><noscript>Turn on JavaScript to see the address.</noscript></dd>
   </dl>
   {{ page.content | safe }}
 </article>

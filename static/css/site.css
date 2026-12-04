@@ -14,21 +14,10 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-body::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  background: var(--overlay);
-  z-index: 10;
-}
-
 h1, h2, h3 {
   font-family: var(--font-display);
   font-weight: var(--heading-weight);
-  text-transform: var(--heading-case);
   letter-spacing: var(--heading-tracking);
-  text-shadow: var(--heading-shadow);
   line-height: 1.15;
   margin: 0 0 var(--space-3);
   text-wrap: balance;
@@ -41,7 +30,6 @@ h3 {
   font-weight: var(--heading-small-weight);
   text-transform: var(--heading-small-case);
   letter-spacing: var(--heading-small-tracking);
-  font-variant-caps: var(--heading-small-variant);
 }
 
 p, ul, ol { margin: 0 0 var(--space-3); }
@@ -57,16 +45,14 @@ hr { border: 0; border-top: var(--line); margin: var(--space-5) 0; }
 .container { width: min(100% - 2 * var(--space-4), var(--page-width)); margin-inline: auto; }
 .prose { max-width: var(--measure); }
 article.prose { margin-inline: auto; }
-.content > p:first-of-type::first-letter { float: var(--dropcap-float); font-family: var(--dropcap-font); font-size: var(--dropcap-size); color: var(--dropcap-color); line-height: 0.85; margin: var(--dropcap-margin); }
 .prose h2 { margin-top: var(--space-5); font-size: var(--step-2); }
 .muted { color: var(--text-muted); }
 .eyebrow { font-family: var(--font-label); font-size: var(--step--1); text-transform: uppercase; letter-spacing: 0.12em; color: var(--highlight); margin-bottom: var(--space-2); }
-.gradient-text { background: var(--accent-gradient) 0 0 / var(--sheen-size) 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: var(--sheen); }
-@keyframes sheen { to { background-position: 100% 0; } }
+.gradient-text { background: var(--accent-gradient); -webkit-background-clip: text; background-clip: text; color: transparent; }
 
 .site-header { padding-block: var(--space-4); }
 .site-header .container { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); flex-wrap: wrap; }
-.wordmark { display: inline-flex; align-items: center; gap: var(--space-2); color: var(--text); text-decoration: none; font-family: var(--font-wordmark); font-weight: var(--wordmark-weight); text-transform: var(--wordmark-case); letter-spacing: var(--wordmark-tracking); font-variant-caps: var(--heading-small-variant); font-size: var(--step-1); }
+.wordmark { display: inline-flex; align-items: center; gap: var(--space-2); color: var(--text); text-decoration: none; font-family: var(--font-wordmark); font-weight: var(--wordmark-weight); text-transform: var(--wordmark-case); letter-spacing: var(--wordmark-tracking); font-size: var(--step-1); }
 .wordmark svg { width: 2.2em; height: 2.2em; }
 .logo-cluster, :root[data-logo="cluster"] .logo-trillion { display: none; }
 :root[data-logo="cluster"] .logo-cluster { display: inline; }
@@ -94,11 +80,11 @@ article.prose { margin-inline: auto; }
 main { flex: 1; padding-block: var(--space-5) var(--space-7); }
 
 .hero { padding-block: var(--space-6); display: grid; grid-template-columns: 1.4fr 1fr; align-items: center; gap: var(--space-5); }
-.hero-crystal { justify-self: center; background: var(--hero-art-bg); padding: var(--hero-art-padding); }
-.hero-crystal svg { display: block; width: clamp(12rem, 22vw, 20rem); height: auto; filter: var(--hero-art-glow); }
+.hero-crystal { justify-self: center; padding: 3rem; }
+.hero-crystal svg { display: block; width: clamp(12rem, 22vw, 20rem); height: auto; }
 @media (max-width: 60rem) { .hero { grid-template-columns: 1fr; } .hero-crystal { display: none; } }
 .hero h1 { margin-bottom: var(--space-2); }
-.hero .subtitle { font-family: var(--font-display); font-weight: var(--heading-weight); text-transform: var(--heading-case); letter-spacing: var(--heading-tracking); font-size: var(--step-2); margin-bottom: var(--space-4); }
+.hero .subtitle { font-family: var(--font-display); font-weight: var(--heading-weight); letter-spacing: var(--heading-tracking); font-size: var(--step-2); margin-bottom: var(--space-4); }
 .hero .lead { font-size: var(--step-1); color: var(--text-muted); max-width: 44ch; margin-bottom: var(--space-5); }
 .not-found { display: grid; justify-items: center; text-align: center; padding-block: var(--space-7); }
 .not-found svg { width: clamp(7rem, 14vw, 10rem); height: auto; margin-bottom: var(--space-4); }
@@ -178,7 +164,6 @@ button.button { font-family: inherit; font-size: inherit; border: 0; cursor: poi
   --frame-plain: color-mix(in oklab, var(--accent) 78%, transparent);
   --frame-colour: var(--frame-plain);
   --s0: polygon(0.8372em 0, calc(100% - 0.8372em) 0, 100% 50%, calc(100% - 0.8372em) 100%, 0.8372em 100%, 0 50%);
-  --s4: polygon(calc(0.8372em + 2.31px) 4.0px, calc(100% - 0.8372em - 2.31px) 4.0px, calc(100% - 4.619px) 50%, calc(100% - 0.8372em - 2.31px) calc(100% - 4.0px), calc(0.8372em + 2.31px) calc(100% - 4.0px), 4.619px 50%);
   --frame: polygon(0.8372em 0, calc(100% - 0.8372em) 0, 100% 50%, calc(100% - 0.8372em) 100%, 0.8372em 100%, 0 50%, 0.8372em 0, 1.155px 50%, calc(0.8372em + 0.577px) calc(100% - 1.0px), calc(100% - 0.8372em - 0.577px) calc(100% - 1.0px), calc(100% - 1.155px) 50%, calc(100% - 0.8372em - 0.577px) 1.0px, calc(0.8372em + 0.577px) 1.0px, 1.155px 50%, 0.8372em 0, calc(100.0% - 3.5px) calc(50% - 6.062px), 100% 50%, calc(100.0% - 3.5px) calc(50% + 6.062px), calc(100.0% - 5.81px) calc(50% + 6.062px), calc(100% - 2.309px) 50%, calc(100.0% - 5.81px) calc(50% - 6.062px), calc(100.0% - 3.5px) calc(50% - 6.062px), 0.8372em 0, 3.5px calc(50% + 6.062px), 0 50%, 3.5px calc(50% - 6.062px), 5.81px calc(50% - 6.062px), 2.309px 50%, 5.81px calc(50% + 6.062px), 3.5px calc(50% + 6.062px), 0.8372em 0);
   --frame-pressed: polygon(calc(0.8372em + 1.155px) 2.0px, calc(100% - 0.8372em - 1.155px) 2.0px, calc(100% - 2.309px) 50%, calc(100% - 0.8372em - 1.155px) calc(100% - 2.0px), calc(0.8372em + 1.155px) calc(100% - 2.0px), 2.309px 50%, calc(0.8372em + 1.155px) 2.0px, 3.464px 50%, calc(0.8372em + 1.732px) calc(100% - 3.0px), calc(100% - 0.8372em - 1.732px) calc(100% - 3.0px), calc(100% - 3.464px) 50%, calc(100% - 0.8372em - 1.732px) 3.0px, calc(0.8372em + 1.732px) 3.0px, 3.464px 50%, calc(0.8372em + 1.155px) 2.0px, calc(100.0% - 5.81px) calc(50% - 6.062px), calc(100% - 2.309px) 50%, calc(100.0% - 5.81px) calc(50% + 6.062px), calc(100.0% - 8.119px) calc(50% + 6.062px), calc(100% - 4.619px) 50%, calc(100.0% - 8.119px) calc(50% - 6.062px), calc(100.0% - 5.81px) calc(50% - 6.062px), calc(0.8372em + 1.155px) 2.0px, 5.81px calc(50% + 6.062px), 2.309px 50%, 5.81px calc(50% - 6.062px), 8.119px calc(50% - 6.062px), 4.619px 50%, 8.119px calc(50% + 6.062px), 5.81px calc(50% + 6.062px), calc(0.8372em + 1.155px) 2.0px);
   --frame-focus: polygon(0.8372em 0, calc(100% - 0.8372em) 0, 100% 50%, calc(100% - 0.8372em) 100%, 0.8372em 100%, 0 50%, 0.8372em 0, 2.309px 50%, calc(0.8372em + 1.155px) calc(100% - 2.0px), calc(100% - 0.8372em - 1.155px) calc(100% - 2.0px), calc(100% - 2.309px) 50%, calc(100% - 0.8372em - 1.155px) 2.0px, calc(0.8372em + 1.155px) 2.0px, 2.309px 50%, 0.8372em 0, calc(100.0% - 3.5px) calc(50% - 6.062px), 100% 50%, calc(100.0% - 3.5px) calc(50% + 6.062px), calc(100.0% - 5.81px) calc(50% + 6.062px), calc(100% - 2.309px) 50%, calc(100.0% - 5.81px) calc(50% - 6.062px), calc(100.0% - 3.5px) calc(50% - 6.062px), 0.8372em 0, 3.5px calc(50% + 6.062px), 0 50%, 3.5px calc(50% - 6.062px), 5.81px calc(50% - 6.062px), 2.309px 50%, 5.81px calc(50% + 6.062px), 3.5px calc(50% + 6.062px), 0.8372em 0);
@@ -197,7 +182,6 @@ button.button { font-family: inherit; font-size: inherit; border: 0; cursor: poi
 }
 .button.notch {
   --s0: polygon(1.35em 0, 100% 0, 100% calc(100% - 1.35em), calc(100% - 1.35em) 100%, 0 100%, 0 1.35em);
-  --s4: polygon(calc(1.35em + 1.657px) 4.0px, calc(100% - 4.0px) 4.0px, calc(100% - 4.0px) calc(100% - 1.35em - 1.657px), calc(100% - 1.35em - 1.657px) calc(100% - 4.0px), 4.0px calc(100% - 4.0px), 4.0px calc(1.35em + 1.657px));
   --frame: polygon(1.35em 0, 100% 0, 100% calc(100% - 1.35em), calc(100% - 1.35em) 100%, 0 100%, 0 1.35em, 1.35em 0, 1.0px calc(1.35em + 0.414px), 1.0px calc(100% - 1.0px), calc(100% - 1.35em - 0.414px) calc(100% - 1.0px), calc(100% - 1.0px) calc(100% - 1.35em - 0.414px), calc(100% - 1.0px) 1.0px, calc(1.35em + 0.414px) 1.0px, 1.0px calc(1.35em + 0.414px), 1.35em 0);
   --frame-pressed: polygon(calc(1.35em + 0.828px) 2.0px, calc(100% - 2.0px) 2.0px, calc(100% - 2.0px) calc(100% - 1.35em - 0.828px), calc(100% - 1.35em - 0.828px) calc(100% - 2.0px), 2.0px calc(100% - 2.0px), 2.0px calc(1.35em + 0.828px), calc(1.35em + 0.828px) 2.0px, 3.0px calc(1.35em + 1.243px), 3.0px calc(100% - 3.0px), calc(100% - 1.35em - 1.243px) calc(100% - 3.0px), calc(100% - 3.0px) calc(100% - 1.35em - 1.243px), calc(100% - 3.0px) 3.0px, calc(1.35em + 1.243px) 3.0px, 3.0px calc(1.35em + 1.243px), calc(1.35em + 0.828px) 2.0px);
   --frame-focus: polygon(1.35em 0, 100% 0, 100% calc(100% - 1.35em), calc(100% - 1.35em) 100%, 0 100%, 0 1.35em, 1.35em 0, 2.0px calc(1.35em + 0.828px), 2.0px calc(100% - 2.0px), calc(100% - 1.35em - 0.828px) calc(100% - 2.0px), calc(100% - 2.0px) calc(100% - 1.35em - 0.828px), calc(100% - 2.0px) 2.0px, calc(1.35em + 0.828px) 2.0px, 2.0px calc(1.35em + 0.828px), 1.35em 0);
@@ -233,14 +217,13 @@ button.button { font-family: inherit; font-size: inherit; border: 0; cursor: poi
   display: flex;
   flex-direction: column;
   padding: var(--space-4);
-  background: var(--card-bg);
+  background: var(--surface);
   border: var(--card-border);
   border-image: var(--card-border-image);
   border-radius: var(--radius);
   outline: var(--card-outline);
   outline-offset: var(--card-outline-offset);
   box-shadow: var(--card-shadow);
-  clip-path: var(--card-clip);
 }
 .card::before { content: ""; position: absolute; inset: var(--card-ornament-inset); z-index: 1; pointer-events: none; background: var(--card-ornament); }
 .card h3 { margin-bottom: var(--space-2); }
@@ -248,10 +231,9 @@ button.button { font-family: inherit; font-size: inherit; border: 0; cursor: poi
 .card a.stretched::after { content: ""; position: absolute; inset: 0; }
 .card a.stretched { text-decoration: none; text-underline-offset: 0.25em; }
 .card:has(a.stretched):hover a.stretched { text-decoration: underline; text-decoration-thickness: 2px; }
-.card .card-image { margin: calc(var(--card-image-inset) - var(--space-4)) calc(var(--card-image-inset) - var(--space-4)) var(--space-4); border-bottom: var(--line); border-radius: var(--radius) var(--radius) 0 0; overflow: hidden; aspect-ratio: 40 / 21; }
+.card .card-image { margin: calc(-1 * var(--space-4)) calc(-1 * var(--space-4)) var(--space-4); border-bottom: var(--line); border-radius: var(--radius) var(--radius) 0 0; overflow: hidden; aspect-ratio: 40 / 21; }
 .card .card-image img { width: 100%; height: 100%; object-fit: cover; }
-.card-plate { display: grid; place-items: center; background: var(--plate-bg); font-family: var(--font-display); font-size: 7rem; line-height: 1; }
-.card-plate { color: color-mix(in oklab, var(--accent) 70%, transparent); text-shadow: var(--heading-shadow); }
+.card-plate { display: grid; place-items: center; background: var(--plate-bg); color: color-mix(in oklab, var(--accent) 70%, transparent); font-family: var(--font-display); font-size: 7rem; line-height: 1; }
 
 .badge { display: inline-block; align-self: flex-start; padding: 0.15em 0.6em; margin-bottom: var(--space-3); border-radius: var(--radius); background: color-mix(in oklab, var(--highlight) 16%, transparent); color: var(--highlight); font-family: var(--font-label); font-size: var(--step--1); }
 

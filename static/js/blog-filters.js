@@ -104,6 +104,7 @@ const render = async () => {
     status.textContent = isFiltered(filters) ? `${found.length} ${found.length === 1 ? "post" : "posts"}` : "";
   } catch {
     posts = undefined;
+    status.textContent = "Couldn't load posts. Try reloading the page.";
   } finally {
     delete root.dataset.filtering;
   }

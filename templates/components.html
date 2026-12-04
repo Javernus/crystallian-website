@@ -6,7 +6,7 @@
   <div class="card-image card-plate" aria-hidden="true">{{ project.title[:1] | upper }}</div>
   {%- endif %}
   <span class="badge">{{ project.extra.status }}</span>
-  <h3><a class="stretched" href="{{ project.permalink }}">{{ project.title }}</a></h3>
+  <h3><a class="stretched" href="{{ project.permalink | safe }}">{{ project.title }}</a></h3>
   <p class="muted">{{ project.description }}</p>
 </article>
 {% endcomponent project_card %}

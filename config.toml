@@ -18,7 +18,6 @@ dark_theme = "rose-pine-moon"
 
 [extra]
 email = "info@javernus.com"
-founder = "Jake Jonathans"
 default_theme = "shard"
 themes = [
   { id = "shard", name = "Shard" },

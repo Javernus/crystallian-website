@@ -23,7 +23,8 @@
   <meta property="og:site_name" content="{{ config.title }}">
   <meta property="og:title" content="{{ title }}">
   <meta property="og:description" content="{{ description }}">
-  <meta property="og:type" content="website">
+  <meta property="og:type" content="{% if page?.date %}article{% else %}website{% endif %}">
+  {#- TODO: og:image. Local script screenshots a 1200×630 title card per page with headless Brave into static/og/ (committed), falling back to one site-wide image. #}
   {%- if page?.extra?.noindex %}
   <meta name="robots" content="noindex">
   {%- endif %}
@@ -56,10 +57,10 @@
       <nav aria-label="Main">
         <button class="menu-button" popovertarget="site-menu" aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="1.5"/></svg></button>
         <ul class="nav" id="site-menu" popover>
-          <li><a href="{{ get_url(path='/projects/', trailing_slash=true) }}"{% if current_path is defined and "/projects/" in current_path %} aria-current="page"{% endif %}>Projects</a></li>
-          <li><a href="{{ get_url(path='/blog/', trailing_slash=true) }}"{% if current_path is defined and "/blog/" in current_path %} aria-current="page"{% endif %}>Blog</a></li>
-          <li><a href="{{ get_url(path='/commissions/', trailing_slash=true) }}"{% if current_path is defined and "/commissions/" in current_path %} aria-current="page"{% endif %}>Commissions</a></li>
-          <li><a href="{{ get_url(path='/about/', trailing_slash=true) }}"{% if current_path is defined and "/about/" in current_path %} aria-current="page"{% endif %}>About</a></li>
+          {%- for name in ["Projects", "Blog", "Commissions", "About"] %}
+          {%- set path = "/" ~ name | lower ~ "/" %}
+          <li><a href="{{ get_url(path=path, trailing_slash=true) }}"{% if current_path is defined and path in current_path %} aria-current="page"{% endif %}>{{ name }}</a></li>
+          {%- endfor %}
         </ul>
       </nav>
       <button class="icon-button mode-toggle" id="mode-toggle" aria-label="Light mode" aria-pressed="false" data-tooltip="Switch mode (M)"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10L6 3.07H14L18 10L14 16.93H6Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path class="dark-half" d="M2 10L6 3.07H10V16.93H6Z"/><path class="light-half" d="M18 10L14 3.07H10V16.93H14Z"/></svg></button>
@@ -74,7 +75,7 @@
 
   <footer class="site-footer">
     <div class="container">
-      <span>© {{ now() | date(format="%Y") }} {{ config.extra.business.trade_name }} · <a data-mail>{{ config.extra.email | replace(from="@", to=" at ") }}</a> · <a href="{{ get_url(path='/legal/', trailing_slash=true) }}">Legal &amp; privacy</a></span>
+      <span>© {{ now() | date(format="%Y") }} {{ config.extra.business.trade_name }} · <a data-mail>Email</a> · <a href="{{ get_url(path='/legal/', trailing_slash=true) }}">Legal &amp; privacy</a></span>
       <div class="footer-controls">
         <button class="icon-button" id="mode-reset" aria-label="Clear mode override" data-tooltip="Clear mode override" hidden><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><rect x="2.5" y="3.5" width="15" height="10" rx="1"/><path d="M10 13.5V16.5M6.5 16.5H13.5" stroke-linecap="round"/></svg></button>
         <label>Theme
@@ -89,9 +90,13 @@
   </footer>
   <script>
     const email = "{{ config.extra.email | replace(from="@", to=" ") | reverse }}".split("").reverse().join("").replace(" ", "@");
-    document.querySelectorAll("a[data-mail]").forEach((link) => {
+    const revealEmail = ({ currentTarget: link }) => {
       link.href = "mailto:" + email + (link.dataset.mail ? "?subject=" + encodeURIComponent(link.dataset.mail) : "");
-      if (link.textContent === email.replace("@", " at ")) link.textContent = email;
+      if (link.hasAttribute("data-mail-reveal")) link.textContent = email;
+    };
+    document.querySelectorAll("a[data-mail]").forEach((link) => {
+      link.href = "#";
+      ["pointerenter", "pointerdown", "focus", "click"].forEach((type) => link.addEventListener(type, revealEmail));
     });
     const root = document.documentElement;
     const transition = (update, origin) => {
@@ -103,10 +108,10 @@
     };
     const picker = document.getElementById("theme-picker");
     picker.value = root.dataset.theme;
-    const setTheme = (theme) => transition(() => {
+    const setTheme = (theme) => Promise.allSettled([...document.fonts].map((face) => face.load())).then(() => transition(() => {
       root.dataset.theme = picker.value = theme;
       try { localStorage.setItem("theme", theme); } catch {}
-    }, picker);
+    }, picker));
     picker.addEventListener("change", () => setTheme(picker.value));
     const modeToggle = document.getElementById("mode-toggle");
     const systemLight = matchMedia("(prefers-color-scheme: light)");

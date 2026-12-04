@@ -10,6 +10,6 @@ I like games with systems you can sink hundreds of hours into, worlds with a his
 
 ## Get in touch
 
-Questions, ideas, or something you'd like built? Email <a data-mail>info at javernus.com</a>.
+Questions, ideas, or something you'd like built? <a data-mail>Email me</a>.
 
 [^name]: Officially Jake Jongejans. "Jonathans" is easier to say and remember if you don't speak Dutch, so feel free to use the one you prefer.
