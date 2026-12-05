@@ -99,6 +99,12 @@
       ["pointerenter", "pointerdown", "focus", "click"].forEach((type) => link.addEventListener(type, revealEmail));
     });
     const root = document.documentElement;
+    const sizeBackdrop = () => {
+      root.style.setProperty("--doc-h", root.offsetHeight + "px");
+      root.style.setProperty("--scroll-max", root.scrollHeight - root.clientHeight + "px");
+    };
+    new ResizeObserver(sizeBackdrop).observe(root);
+    addEventListener("resize", sizeBackdrop);
     const transition = (update, origin) => {
       if (!document.startViewTransition) return update();
       const box = origin.getBoundingClientRect();

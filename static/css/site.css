@@ -14,6 +14,29 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+/* Safari fills the overscroll gap with the plain background colour, never images, and crops fixed layers there unless they overhang the
+   viewport on every side by a lot (150vmax, tested). So with JS the backdrop moves to a fixed layer with a transparent --bleed border whose
+   padding box matches the document, kept in step with scrolling by a scroll-driven animation. --doc-h and --scroll-max come from base.html. */
+@supports (animation-timeline: scroll()) {
+  :root.js { --bleed: 150vmax; }
+  .js body { background: var(--bg); }
+  .js body::before {
+    content: "";
+    position: fixed;
+    z-index: -1;
+    top: calc(-1 * var(--bleed));
+    left: calc(-1 * var(--bleed));
+    width: calc(100% + 2 * var(--bleed));
+    height: calc(var(--doc-h, 100vh) + 2 * var(--bleed));
+    border: var(--bleed) solid transparent;
+    background: var(--backdrop);
+    pointer-events: none;
+    animation: backdrop-follow linear both;
+    animation-timeline: scroll(root);
+  }
+}
+@keyframes backdrop-follow { to { translate: 0 calc(-1 * var(--scroll-max, 0px)); } }
+
 h1, h2, h3 {
   font-family: var(--font-display);
   font-weight: var(--heading-weight);
